@@ -1,0 +1,53 @@
+{
+  "eos_id": "eos18ie",
+  "slug": "antibiotics-ai-saureus",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Activity was measured against S. aureus RN4220, a methicillin-susceptible strain, at one concentration (50 uM). Only 1.3% of the compounds are active. Two compounds, penfluridol and triclosan, appear with both labels.",
+  "licence_note": "Wong et al. generated the screen and released the training table under MIT, in the same Zenodo deposit as the code and checkpoints. The Nature article has the same data as Supplementary Data 1 and is not open access.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "store the full table as published",
+      "by": "arnaucoma24",
+      "date": "2026-12-23",
+      "note": "training_subset is full; repeated compounds and conflicting labels are kept"
+    },
+    {
+      "gate": "licence",
+      "decision": "MIT, from the Zenodo deposit",
+      "by": "arnaucoma24",
+      "date": "2026-12-23",
+      "note": "the deposit includes the data table, identical to the copy on GitHub"
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "saureus_inhibition_probability",
+      "status": "extracted",
+      "file": "data/saureus_inhibition_probability.csv",
+      "n_rows": 39312,
+      "n_positives": 512,
+      "label_type": "binarised",
+      "label_rule": "80% normalized growth inhibition cut-off at 50 uM",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/felixjwong/antibioticsai/blob/7f58db06ee605b8bd4bb2b88d1ab35a4b47db4ac/final_checkpoints/datasets.xlsx",
+      "source_key": "sheet S. aureus growth inhibition",
+      "dataset_url": "https://doi.org/10.5281/zenodo.10095879",
+      "data_license": "MIT",
+      "data_license_source": "https://doi.org/10.5281/zenodo.10095879",
+      "data_license_basis": "deposit-metadata",
+      "confidence": "high",
+      "evidence": "Paper (doi 10.1038/s41586-023-06887-8) for the cut and the ensemble; the settings saved in the 20 checkpoints for the splits; datasets.xlsx is identical on GitHub and Zenodo.",
+      "note": "The model averages 20 networks. Each was trained on a different random 80% of this table (31,449 rows), with 10% for validation and 10% for testing, so there is no common test set. 88 rows repeat an earlier SMILES with the same label. Penfluridol and triclosan each appear twice, written differently, once as active and once as inactive."
+    }
+  ]
+}
