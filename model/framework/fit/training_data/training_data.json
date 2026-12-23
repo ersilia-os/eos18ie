@@ -20,10 +20,10 @@
     },
     {
       "gate": "licence",
-      "decision": "MIT, from the Zenodo deposit",
+      "decision": "MIT",
       "by": "arnaucoma24",
       "date": "2026-12-23",
-      "note": "the deposit includes the data table, identical to the copy on GitHub"
+      "note": "source and basis kept from the October record; the Zenodo deposit, which includes the data table, is also MIT"
     }
   ],
   "endpoints": [
@@ -43,8 +43,8 @@
       "source_key": "sheet S. aureus growth inhibition",
       "dataset_url": "https://doi.org/10.5281/zenodo.10095879",
       "data_license": "MIT",
-      "data_license_source": "https://doi.org/10.5281/zenodo.10095879",
-      "data_license_basis": "deposit-metadata",
+      "data_license_source": "https://github.com/felixjwong/antibioticsai/blob/main/LICENSE",
+      "data_license_basis": "repo-license",
       "confidence": "high",
       "evidence": "Paper (doi 10.1038/s41586-023-06887-8) for the cut and the ensemble; the settings saved in the 20 checkpoints for the splits; datasets.xlsx is identical on GitHub and Zenodo.",
       "note": "The model averages 20 networks. Each was trained on a different random 80% of this table (31,449 rows), with 10% for validation and 10% for testing, so there is no common test set. 88 rows repeat an earlier SMILES with the same label. Penfluridol and triclosan each appear twice, written differently, once as active and once as inactive."
